@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ankit Nayak — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --ink: #0a0a0f;
+  --paper: #fafaf7;
+  --lime: #c8f135;
+  --coral: #ff5e3a;
+  --sky: #38bdf8;
+  --violet: #a855f7;
+  --gold: #fbbf24;
+  --mid: #6b7280;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+  width: 14px; height: 14px;
+  background: var(--coral);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease, background 0.2s;
+  transform: translate(-50%,-50%);
+}
+.cursor-ring {
+  width: 40px; height: 40px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: all 0.08s ease;
+  opacity: 0.4;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 3rem;
+  mix-blend-mode: normal;
+  backdrop-filter: blur(12px);
+  background: rgba(250,250,247,0.85);
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.03em;
+}
+.nav-logo span { color: var(--coral); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 2px;
+  background: var(--coral);
+  transition: width 0.3s;
+}
+.nav-links a:hover::after { width: 100%; }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 80px;
+  overflow: hidden;
+}
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem 3rem 5rem 4rem;
+  position: relative;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  margin-bottom: 1.5rem;
+  width: fit-content;
+  animation: fadeUp 0.6s ease 0.2s both;
+}
+.hero-tag::before { content: '●'; color: var(--coral); font-size: 0.5rem; }
+
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(3rem, 5vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  animation: fadeUp 0.6s ease 0.35s both;
+}
+h1 .outline {
+  -webkit-text-stroke: 2px var(--ink);
+  color: transparent;
+}
+h1 .highlight { color: var(--coral); }
+
+.hero-sub {
+  margin-top: 1.5rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #444;
+  max-width: 440px;
+  font-weight: 300;
+  animation: fadeUp 0.6s ease 0.5s both;
+}
+
+.hero-ctas {
+  display: flex; gap: 1rem;
+  margin-top: 2.5rem;
+  animation: fadeUp 0.6s ease 0.65s both;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 2rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: none;
+}
+.btn:hover { transform: translateY(-3px); }
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-primary:hover { box-shadow: 6px 6px 0 var(--coral); }
+.btn-outline { border: 2px solid var(--ink); color: var(--ink); }
+.btn-outline:hover { box-shadow: 6px 6px 0 var(--lime); }
+
+.hero-stats {
+  display: flex; gap: 2.5rem;
+  margin-top: 3.5rem;
+  animation: fadeUp 0.6s ease 0.8s both;
+}
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.stat-num span { color: var(--coral); }
+.stat-label { font-size: 0.75rem; color: var(--mid); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.1rem; }
+
+/* Hero right — decorative */
+.hero-right {
+  background: var(--ink);
+  position: relative;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-bg-text {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(5rem, 12vw, 14rem);
+  font-weight: 800;
+  color: rgba(255,255,255,0.04);
+  line-height: 1;
+  text-align: center;
+  letter-spacing: -0.05em;
+  position: absolute;
+  user-select: none;
+}
+.hero-card {
+  background: var(--lime);
+  color: var(--ink);
+  border-radius: 20px;
+  padding: 2.5rem;
+  width: 320px;
+  position: relative;
+  z-index: 2;
+  animation: float 6s ease-in-out infinite;
+}
+.hero-card-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.hero-card-role { font-size: 0.82rem; color: #3a3a3a; margin-top: 0.4rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+.hero-card-divider { height: 1px; background: rgba(0,0,0,0.15); margin: 1.2rem 0; }
+.hero-card-items { display: flex; flex-direction: column; gap: 0.6rem; }
+.hero-card-item { display: flex; align-items: center; gap: 0.6rem; font-size: 0.82rem; font-weight: 500; }
+.hero-card-item .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.dot-coral { background: var(--coral); }
+.dot-sky { background: var(--sky); }
+.dot-violet { background: var(--violet); }
+
+.floating-tag {
+  position: absolute;
+  background: var(--coral);
+  color: white;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  z-index: 3;
+}
+.tag-1 { top: 25%; right: 5%; animation: float 7s ease-in-out infinite 1s; }
+.tag-2 { bottom: 22%; left: 4%; background: var(--sky); color: var(--ink); animation: float 5s ease-in-out infinite 0.5s; }
+.tag-3 { top: 15%; left: 8%; background: var(--violet); animation: float 8s ease-in-out infinite 2s; }
+
+/* ─── SECTIONS ─── */
+section { padding: 6rem 4rem; }
+
+.section-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--coral);
+  margin-bottom: 0.75rem;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin-bottom: 3rem;
+}
+.section-title em { font-style: normal; color: var(--coral); }
+
+/* ─── SKILLS ─── */
+#skills { background: var(--ink); color: var(--paper); }
+#skills .section-title em { color: var(--lime); }
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+.skill-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 1.2rem 1.4rem;
+  transition: all 0.25s;
+  cursor: none;
+}
+.skill-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); border-color: rgba(200,241,53,0.4); }
+.skill-cat { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--lime); font-weight: 700; margin-bottom: 0.5rem; }
+.skill-name { font-size: 0.9rem; font-weight: 500; color: rgba(255,255,255,0.9); line-height: 1.5; }
+
+/* ─── EXPERIENCE ─── */
+#experience { background: var(--paper); }
+.exp-list { display: flex; flex-direction: column; gap: 0; }
+.exp-item {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2rem;
+  padding: 2.5rem 0;
+  border-top: 1px solid #e5e7eb;
+  position: relative;
+  cursor: none;
+  transition: background 0.2s;
+}
+.exp-item:hover { background: rgba(200,241,53,0.06); }
+.exp-item:last-child { border-bottom: 1px solid #e5e7eb; }
+.exp-date { font-size: 0.8rem; color: var(--mid); padding-top: 0.2rem; line-height: 1.5; }
+.exp-date strong { display: block; color: var(--ink); font-weight: 700; font-size: 0.85rem; margin-bottom: 0.3rem; }
+.exp-date .exp-type {
+  display: inline-block;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-top: 0.4rem;
+}
+.exp-type.volunteer { background: var(--sky); }
+.exp-type.internship { background: var(--violet); color: white; }
+.exp-content h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.2rem;
+}
+.exp-company { font-size: 0.85rem; color: var(--coral); font-weight: 600; margin-bottom: 0.8rem; }
+.exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.exp-bullets li {
+  font-size: 0.88rem;
+  color: #444;
+  line-height: 1.6;
+  padding-left: 1.2rem;
+  position: relative;
+}
+.exp-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--coral); font-size: 0.75rem; top: 0.2rem; }
+
+/* ─── PROJECTS ─── */
+#projects { background: #f0f0eb; }
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+.proj-card {
+  background: var(--paper);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  transition: all 0.3s;
+  cursor: none;
+}
+.proj-card:hover { transform: translateY(-8px); box-shadow: 12px 12px 0 var(--ink); }
+.proj-header {
+  height: 140px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.proj-header.ph1 { background: linear-gradient(135deg, #c8f135, #38bdf8); }
+.proj-header.ph2 { background: linear-gradient(135deg, #ff5e3a, #a855f7); }
+.proj-header.ph3 { background: linear-gradient(135deg, #fbbf24, #ff5e3a); }
+.proj-body { padding: 1.5rem; }
+.proj-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+.proj-desc { font-size: 0.85rem; color: #555; line-height: 1.6; margin-bottom: 1rem; }
+.proj-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.proj-tag {
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+}
+
+/* ─── EDUCATION & CERTS ─── */
+#education { background: var(--paper); }
+.edu-certs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.edu-item {
+  padding: 1.5rem;
+  border-left: 3px solid var(--lime);
+  margin-bottom: 1.5rem;
+  background: rgba(200,241,53,0.06);
+  border-radius: 0 12px 12px 0;
+}
+.edu-degree { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; }
+.edu-school { font-size: 0.88rem; color: var(--coral); font-weight: 600; margin: 0.2rem 0; }
+.edu-period { font-size: 0.78rem; color: var(--mid); }
+.cert-item {
+  display: flex; align-items: flex-start; gap: 0.8rem;
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  margin-bottom: 0.8rem;
+  transition: border-color 0.2s;
+}
+.cert-item:hover { border-color: var(--coral); }
+.cert-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.ci-google { background: #fef3c7; }
+.ci-ms { background: #ede9fe; }
+.ci-other { background: #e0f2fe; }
+.cert-name { font-size: 0.88rem; font-weight: 600; line-height: 1.4; }
+.cert-issuer { font-size: 0.75rem; color: var(--mid); margin-top: 0.1rem; }
+
+/* ─── CONTACT ─── */
+#contact {
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+  padding: 8rem 4rem;
+}
+#contact .section-title em { color: var(--lime); }
+#contact p { color: rgba(255,255,255,0.5); font-size: 1rem; margin-bottom: 3rem; max-width: 480px; margin-left: auto; margin-right: auto; margin-top: 1rem; }
+.contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-top: 0; }
+.contact-link {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.9rem 2rem;
+  border-radius: 999px;
+  font-size: 0.9rem; font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s;
+  cursor: none;
+}
+.cl-email { background: var(--coral); color: white; }
+.cl-github { background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); }
+.cl-github:hover { background: var(--lime); color: var(--ink); }
+.cl-email:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(255,94,58,0.5); }
+
+.footer-note { margin-top: 5rem; font-size: 0.75rem; color: rgba(255,255,255,0.2); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  #hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  section { padding: 4rem 1.5rem; }
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  .edu-certs-grid { grid-template-columns: 1fr; }
+  .hero-left { padding: 3rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AN<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Available for opportunities</div>
+    <h1>
+      Ankit<br/>
+      <span class="outline">Na</span><span class="highlight">yak</span>
+    </h1>
+    <p class="hero-sub">
+      Data Analyst with 3+ years turning complex datasets into decisions. 
+      I work at the intersection of Healthcare, Supply Chain, and Machine Learning — 
+      building pipelines, dashboards, and models that actually ship.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn btn-primary">Get in touch →</a>
+      <a href="#projects" class="btn btn-outline">View projects</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">3<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">500<span>K</span></div>
+        <div class="stat-label">Records Analysed</div>
+      </div>
+      <div>
+        <div class="stat-num">0.83</div>
+        <div class="stat-label">Best AUC Score</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-bg-text">DATA</div>
+    <div class="hero-card">
+      <div class="hero-card-name">Ankit<br/>Nayak</div>
+      <div class="hero-card-role">Data Analyst · Georgia, USA</div>
+      <div class="hero-card-divider"></div>
+      <div class="hero-card-items">
+        <div class="hero-card-item"><div class="dot dot-coral"></div>Python · SQL · R</div>
+        <div class="hero-card-item"><div class="dot dot-sky"></div>Power BI · Tableau</div>
+        <div class="hero-card-item"><div class="dot dot-violet"></div>AWS · Machine Learning</div>
+      </div>
+    </div>
+    <div class="floating-tag tag-1">HEDIS Compliance</div>
+    <div class="floating-tag tag-2">ETL Pipelines</div>
+    <div class="floating-tag tag-3">Predictive Analytics</div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I Bring</div>
+  <div class="section-title">Skills & <em>Tech Stack</em></div>
+  <div class="skills-grid reveal">
+    <div class="skill-card"><div class="skill-cat">Languages</div><div class="skill-name">Python · SQL · R</div></div>
+    <div class="skill-card"><div class="skill-cat">Python Packages</div><div class="skill-name">Pandas · NumPy · Matplotlib · SciPy · Seaborn · Scikit-learn · TensorFlow</div></div>
+    <div class="skill-card"><div class="skill-cat">Visualisation</div><div class="skill-name">Power BI · Tableau · Advanced Excel</div></div>
+    <div class="skill-card"><div class="skill-cat">Databases</div><div class="skill-name">MySQL · PostgreSQL · MongoDB · SQL Server</div></div>
+    <div class="skill-card"><div class="skill-cat">Cloud & ETL</div><div class="skill-name">AWS (Glue, S3) · SSIS · SSRS · Apache Spark</div></div>
+    <div class="skill-card"><div class="skill-cat">Analytics</div><div class="skill-name">ML Algorithms · A/B Testing · Regression · Forecasting · EDA · Data Mining</div></div>
+    <div class="skill-card"><div class="skill-cat">Dev Tools</div><div class="skill-name">Git · GitHub · Jira · VS Code · PyCharm · Jupyter</div></div>
+    <div class="skill-card"><div class="skill-cat">Methodologies</div><div class="skill-name">Agile (Scrum, Kanban) · Waterfall</div></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Where I've Worked</div>
+  <div class="section-title">Work <em>Experience</em></div>
+  <div class="exp-list">
+
+    <div class="exp-item reveal">
+      <div class="exp-date">
+        <strong>Blue Cross Blue Shield</strong>
+        Massachusetts, MA<br/>Aug 2024 – Present
+        <div class="exp-type">Full-time</div>
+      </div>
+      <div class="exp-content">
+        <h3>Data Analyst</h3>
+        <div class="exp-company">Blue Cross Blue Shield of Massachusetts</div>
+        <ul class="exp-bullets">
+          <li>Led integration and analysis of 500,000+ member records to assess preventive care adherence using CTEs and window functions across EDW and claims warehouse.</li>
+          <li>Built predictive pipelines with 20+ engineered features achieving AUC ≈ 0.83, identifying 27% of members aged 50–64 as overdue for screenings.</li>
+          <li>Developed Power BI dashboards segmenting screenings by age, risk category, provider group, and region — used directly by leadership for population health strategy.</li>
+          <li>Automated NCQA HEDIS compliance reporting with SQL and Python, contributing to improved quality ratings.</li>
+          <li>Collaborated with data scientists to integrate ML-driven insights into dashboards for real-time patient utilization visibility.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">
+        <strong>Infosys</strong>
+        India<br/>Sept 2020 – Dec 2022
+        <div class="exp-type">Full-time</div>
+      </div>
+      <div class="exp-content">
+        <h3>Data Analyst</h3>
+        <div class="exp-company">Infosys — Supply Chain Analytics</div>
+        <ul class="exp-bullets">
+          <li>Designed Tableau dashboards for supply chain KPIs — inventory turnover, stockout rates, supplier performance — driving a 12% improvement in forecasting accuracy.</li>
+          <li>Built ETL pipelines extracting from SAP, WMS, vendor APIs, and procurement databases using Apache Spark for 500K+ record datasets.</li>
+          <li>Applied K-Means clustering for vendor segmentation based on delivery reliability, cost variance, and lead time stability.</li>
+          <li>Executed A/B testing on inventory planning models, achieving 10% improvement in fill rate and 7% reduction in carrying costs.</li>
+          <li>Automated supply chain reporting with Excel VBA, saving 20+ hours per week in manual processing.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">
+        <strong>Clark University</strong>
+        Worcester, MA<br/>Jun 2023 – Dec 2024
+        <div class="exp-type volunteer">Volunteer</div>
+      </div>
+      <div class="exp-content">
+        <h3>Campus Ambassador</h3>
+        <div class="exp-company">Clark University</div>
+        <ul class="exp-bullets">
+          <li>Developed financial performance dashboards in Tableau to track budget spending and revenue trends, improving planning efficiency by 20%.</li>
+          <li>Used Python to analyse event attendance patterns, reducing occupancy costs by 25% and optimising ambassador resource allocation.</li>
+          <li>Designed a database system to track CA check-ins, check-outs, and activity reports for improved operational reporting.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">
+        <strong>MAA NGO</strong>
+        Mumbai, India<br/>Jan 2022 – Jul 2022
+        <div class="exp-type volunteer">Volunteer</div>
+      </div>
+      <div class="exp-content">
+        <h3>Coordinator of Volunteers</h3>
+        <div class="exp-company">MahilaAadhar Association</div>
+        <ul class="exp-bullets">
+          <li>Coordinated community initiatives, assigned roles strategically, and tracked progress to ensure measurable social impact.</li>
+          <li>Led the Swachh Bharat Abhiyan cleanliness initiative and supported women's empowerment programs through direct community engagement.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">What I've Built</div>
+  <div class="section-title">Featured <em>Projects</em></div>
+  <div class="projects-grid">
+
+    <div class="proj-card reveal">
+      <div class="proj-header ph1">📈</div>
+      <div class="proj-body">
+        <div class="proj-title">Live Investment Monitoring Dashboard</div>
+        <div class="proj-desc">Real-time stock market dashboard with automated data retrieval from financial APIs. Fetches live data every 60 seconds, stores to MySQL, and visualises KPIs in Power BI.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Python</span>
+          <span class="proj-tag">MySQL</span>
+          <span class="proj-tag">Power BI</span>
+          <span class="proj-tag">yfinance</span>
+          <span class="proj-tag">Docker</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-header ph2">🗄️</div>
+      <div class="proj-body">
+        <div class="proj-title">SQL Crafter</div>
+        <div class="proj-desc">Comprehensive database project with a robust logical ERD based on structural business rules. Includes table definitions, constraints, stored procedures, and optimised queries across 5 aspects.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">SQL</span>
+          <span class="proj-tag">ERD Design</span>
+          <span class="proj-tag">Stored Procedures</span>
+          <span class="proj-tag">MySQL</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-header ph3">🎬</div>
+      <div class="proj-body">
+        <div class="proj-title">Cinema Review Analyzer</div>
+        <div class="proj-desc">Single-page Tableau dashboard built on a movie review dataset. Covers cleaning, transforming, and visualising ratings, reviews, and trends with intuitive drill-down features.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Tableau</span>
+          <span class="proj-tag">Data Cleaning</span>
+          <span class="proj-tag">EDA</span>
+          <span class="proj-tag">Visualisation</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION & CERTS -->
+<section id="education">
+  <div class="section-label">Background</div>
+  <div class="section-title">Education & <em>Certifications</em></div>
+  <div class="edu-certs-grid">
+    <div>
+      <div class="edu-item reveal">
+        <div class="edu-degree">M.S. in Data Analytics</div>
+        <div class="edu-school">Clark University, Worcester, MA</div>
+        <div class="edu-period">January 2023 – December 2024</div>
+      </div>
+      <div class="edu-item reveal">
+        <div class="edu-degree">B.Tech in Electronics & Telecommunication Engineering</div>
+        <div class="edu-school">St. Francis Institute of Technology, India</div>
+        <div class="edu-period">August 2018 – April 2022</div>
+      </div>
+    </div>
+    <div>
+      <div class="cert-item reveal">
+        <div class="cert-icon ci-google">🎓</div>
+        <div>
+          <div class="cert-name">Google Advanced Data Analytics Professional Certificate</div>
+          <div class="cert-issuer">Google</div>
+        </div>
+      </div>
+      <div class="cert-item reveal">
+        <div class="cert-icon ci-ms">📊</div>
+        <div>
+          <div class="cert-name">Microsoft Power BI Data Analyst</div>
+          <div class="cert-issuer">Microsoft</div>
+        </div>
+      </div>
+      <div class="cert-item reveal">
+        <div class="cert-icon ci-other">🐼</div>
+        <div>
+          <div class="cert-name">Pandas Essential Training</div>
+          <div class="cert-issuer">Clark University</div>
+        </div>
+      </div>
+      <div class="cert-item reveal">
+        <div class="cert-icon ci-ms">⚙️</div>
+        <div>
+          <div class="cert-name">Microsoft Dynamics 365 Training</div>
+          <div class="cert-issuer">proMX</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's Connect</div>
+  <div class="section-title">Get in <em>Touch</em></div>
+  <p>Whether it's a data problem, a job opportunity, or just a great conversation about analytics — my inbox is always open.</p>
+  <div class="contact-links">
+    <a href="mailto:nayakankit1328@gmail.com" class="contact-link cl-email">✉ nayakankit1328@gmail.com</a>
+    <a href="https://github.com/dimagcacher" target="_blank" class="contact-link cl-github">⌥ github.com/dimagcacher</a>
+  </div>
+  <div class="footer-note">Built with HTML, CSS & a lot of data love · Ankit Nayak © 2025</div>
+</section>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+// Hover effect on interactive elements
+document.querySelectorAll('a, .skill-card, .proj-card, .exp-item, .btn').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(2.5)';
+    cursor.style.background = '#c8f135';
+    ring.style.opacity = '0.8';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+    cursor.style.background = 'var(--coral)';
+    ring.style.opacity = '0.4';
+  });
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
